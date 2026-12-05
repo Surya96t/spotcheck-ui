@@ -1,0 +1,27 @@
+---
+title: Toggle Group
+description: "A row of toggles under one border. One pressed at a time, or several with multiple."
+group: core
+subgroup: actions
+order: 42
+engine: Base UI
+keyboard:
+  - { keys: "Tab", action: "Move into and out of the group" }
+  - { keys: "← →", action: "Move between toggles" }
+  - { keys: "Space Enter", action: "Press or release the focused toggle" }
+reducedMotion: "Nothing here animates."
+---
+
+## Usage
+
+```tsx
+import { ToggleGroup, ToggleGroupItem } from "@/components/spotcheck/toggle-group"
+
+<ToggleGroup label="Show runs that" multiple value={statuses} onValueChange={setStatuses}>
+  <ToggleGroupItem value="passed">Passed</ToggleGroupItem>
+  <ToggleGroupItem value="failed">Failed</ToggleGroupItem>
+  <ToggleGroupItem value="flaky">Flaky</ToggleGroupItem>
+</ToggleGroup>
+```
+
+Values are always arrays, even without `multiple`. Without `multiple`, pressing the pressed toggle empties the group. When one option must always stay chosen, use Segmented instead. Pass `orientation="vertical"` to stack the toggles.

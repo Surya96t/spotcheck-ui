@@ -1,0 +1,21 @@
+---
+title: Toggle
+description: "A square button that stays pressed, with a real pressed state."
+group: core
+subgroup: actions
+order: 41
+engine: Base UI
+keyboard:
+  - { keys: "Space Enter", action: "Press or release" }
+reducedMotion: "Nothing here animates."
+---
+
+## Usage
+
+```tsx
+import { Toggle } from "@/components/spotcheck/toggle"
+
+<Toggle pressed={showReasoning} onPressedChange={setShowReasoning}>Show reasoning</Toggle>
+```
+
+A toggle that holds only an icon or a letter needs an `aria-label`. For a row of toggles that share one border, use Toggle Group.

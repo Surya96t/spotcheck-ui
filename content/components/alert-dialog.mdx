@@ -1,0 +1,37 @@
+---
+title: Alert Dialog
+description: "A confirm step for actions that can't be undone. It won't close on an outside click."
+group: core
+subgroup: overlays
+order: 30
+engine: Base UI
+keyboard:
+  - { keys: "Esc", action: "Cancel and return focus" }
+  - { keys: "Tab", action: "Move between the buttons" }
+reducedMotion: "The dialog appears without its short slide."
+---
+
+## Usage
+
+```tsx
+import {
+  AlertDialog,
+  AlertDialogClose,
+  AlertDialogContent,
+  AlertDialogTrigger,
+} from "@/components/spotcheck/alert-dialog"
+import { Button } from "@/components/spotcheck/button"
+
+<AlertDialog>
+  <AlertDialogTrigger render={<Button />}>Delete eval set</AlertDialogTrigger>
+  <AlertDialogContent title="Delete support-v3?" description="This can't be undone.">
+    <AlertDialogClose render={<Button variant="ghost" />}>Cancel</AlertDialogClose>
+    <AlertDialogClose render={<Button variant="ink" />} onClick={remove}>
+      Delete
+    </AlertDialogClose>
+  </AlertDialogContent>
+</AlertDialog>
+```
+
+It has the `alertdialog` role, and the title and description name it. Put Cancel first, so it
+takes focus when the dialog opens.

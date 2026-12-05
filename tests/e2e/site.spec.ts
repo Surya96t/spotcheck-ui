@@ -167,7 +167,7 @@ test.describe("site structure", () => {
 
   test("/components lists each component once, with no sidebar", async ({ page }) => {
     await page.goto("/components")
-    await expect(page.getByRole("heading", { level: 3 })).toHaveCount(readdirSync("content/components").length)
+    await expect(page.locator('section[id] a[href^="/components/"]')).toHaveCount(readdirSync("content/components").length)
     await expect(page.getByRole("navigation", { name: /components$/ })).toHaveCount(0)
     await expect(page.getByRole("heading", { level: 2 }).first()).toHaveText("AI")
   })

@@ -1,0 +1,31 @@
+---
+title: Context Menu
+description: "Actions on right-click or long-press, in the same box as the dropdown menu."
+group: core
+subgroup: overlays
+order: 39
+engine: Base UI
+keyboard:
+  - { keys: "Shift+F10 / Menu", action: "Open the menu from the focused area" }
+  - { keys: "↑ ↓", action: "Move through items" }
+  - { keys: "Enter", action: "Run the highlighted item" }
+  - { keys: "Esc", action: "Close and return focus" }
+reducedMotion: "The menu appears without animation."
+---
+
+## Usage
+
+```tsx
+"use client"
+
+import { ContextMenu, ContextMenuContent, ContextMenuItem, ContextMenuTrigger } from "@/components/spotcheck/context-menu"
+
+<ContextMenu>
+  <ContextMenuTrigger aria-label="Span search-docs">{span}</ContextMenuTrigger>
+  <ContextMenuContent>
+    <ContextMenuItem shortcut="⌘C" onClick={copyId}>Copy span ID</ContextMenuItem>
+  </ContextMenuContent>
+</ContextMenu>
+```
+
+`onClick` is a function prop, so the file that renders the menu needs `"use client"`. The trigger takes focus, so keyboard users can open the menu with Shift+F10 or the menu key. Every action should also be reachable another way, because touch and keyboard users may never find a context menu.

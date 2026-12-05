@@ -1,0 +1,24 @@
+---
+title: Avatar
+description: "A square picture of a person or agent, with mono initials when there's no image."
+group: core
+subgroup: data
+order: 40
+engine: Base UI
+reducedMotion: "Nothing animates."
+---
+
+## Usage
+
+```tsx
+import { Avatar, AvatarGroup } from "@/components/spotcheck/avatar"
+
+<Avatar name="Mira Okafor" src="/people/mira.jpg" />
+
+<AvatarGroup>
+  <Avatar name="Tomas Ruiz" size="sm" />
+  <Avatar name="eval-bot" size="sm" />
+</AvatarGroup>
+```
+
+The initials show until the image loads, and stay if it fails. `name` is the image's alt text.

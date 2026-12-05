@@ -194,46 +194,50 @@ test.describe("coverflow under reduced motion", () => {
 })
 
 test.describe("fold report", () => {
-  /** Clicks a header and watches its rows frame by frame, to see which ones start moving first. */
-  const sampleRows = (header: Locator) =>
-    header.evaluate(
-      (button) =>
-        new Promise<{ spread: number; firstMovedAt: number; lastMovedAt: number }>((done) => {
-          const panel = document.getElementById(button.getAttribute("aria-controls") ?? "")
-          const rows = [...(panel?.querySelectorAll<HTMLElement>("[data-fold-row]") ?? [])]
-          const moved = (row?: HTMLElement) => {
-            const opacity = row ? Number(getComputedStyle(row).opacity) : 1
-            return opacity > 0.02 && opacity < 0.98
-          }
-          let spread = 0
-          let firstMovedAt = Infinity
-          let lastMovedAt = Infinity
-          ;(button as HTMLElement).click()
-          const start = performance.now()
-          const sample = () => {
-            const now = performance.now() - start
-            spread = Math.max(spread, new Set(rows.map((row) => getComputedStyle(row).opacity)).size)
-            if (firstMovedAt === Infinity && moved(rows[0])) firstMovedAt = now
-            if (lastMovedAt === Infinity && moved(rows.at(-1))) lastMovedAt = now
-            if (now > 600) done({ spread, firstMovedAt, lastMovedAt })
-            else requestAnimationFrame(sample)
-          }
-          requestAnimationFrame(sample)
-        }),
-    )
+  /**
+   * Clicks a header, then steps the paused page clock one frame at a time and reads the rows at each step.
+   * The fake clock makes the result independent of how busy the machine is. A row "leads" when it
+   * is further from where it started than the other end row on the first frame where they differ.
+   */
+  async function sampleRows(page: Page, header: Locator) {
+    const panel = page.locator(`#${await header.getAttribute("aria-controls")}`)
+    const read = () =>
+      panel.evaluate((element) =>
+        [...element.querySelectorAll<HTMLElement>("[data-fold-row]")].map((row) => Number(getComputedStyle(row).opacity)),
+      )
+    await header.click()
+    const from = (await read()).map((value) => (value > 0.5 ? 1 : 0))
+    let spread = 0
+    let leader: "first" | "last" | "none" = "none"
+    for (let elapsed = 0; elapsed < 1400; elapsed += 16) {
+      await page.clock.runFor(16)
+      const now = await read()
+      spread = Math.max(spread, new Set(now).size)
+      if (leader === "none") {
+        const first = Math.abs((now[0] ?? 0) - (from[0] ?? 0))
+        const last = Math.abs((now.at(-1) ?? 0) - (from.at(-1) ?? 0))
+        if (first > last + 0.01) leader = "first"
+        else if (last > first + 0.01) leader = "last"
+      }
+    }
+    return { spread, leader }
+  }
 
   test("opens with a stagger, closes from the last row and leaves no fixed height", async ({ page }) => {
     const errors = watchErrors(page)
+    await page.clock.install()
     const demo = await open(page, "fold-report")
     const header = demo.getByRole("button", { name: /Root cause/ })
     const panel = demo.getByRole("region", { name: /Root cause/ })
+    // Stop the page clock once it has loaded, so only sampleRows moves the animation forward.
+    await page.clock.pauseAt(new Date(Date.now() + 60_000))
     await expect(header).toHaveAttribute("aria-expanded", "false")
     await expect(panel).toBeHidden()
 
-    const opening = await sampleRows(header)
+    const opening = await sampleRows(page, header)
     await expect(header).toHaveAttribute("aria-expanded", "true")
     expect(opening.spread).toBeGreaterThan(1)
-    expect(opening.firstMovedAt).toBeLessThan(opening.lastMovedAt)
+    expect(opening.leader).toBe("first")
 
     await expect.poll(() => panel.evaluate((element) => element.style.height)).toBe("")
     await expect(panel.locator("[data-fold-row]").last()).toBeVisible()
@@ -241,9 +245,9 @@ test.describe("fold report", () => {
     const contentFits = await panel.evaluate((element) => element.scrollHeight <= element.clientHeight)
     expect(contentFits).toBe(true)
 
-    const closing = await sampleRows(header)
+    const closing = await sampleRows(page, header)
     await expect(header).toHaveAttribute("aria-expanded", "false")
-    expect(closing.lastMovedAt).toBeLessThan(closing.firstMovedAt)
+    expect(closing.leader).toBe("last")
     await expect(panel).toBeHidden()
     expect(errors).toEqual([])
   })

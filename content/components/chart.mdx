@@ -1,0 +1,44 @@
+---
+title: Chart
+description: "Bars, lines and areas in plain SVG, with mono axes and a readout for each point."
+group: core
+subgroup: data
+order: 47
+engine: SVG
+wide: true
+keyboard:
+  - { keys: "Tab", action: "Move to the chart's points" }
+  - { keys: "← →", action: "Move to the previous or next point" }
+  - { keys: "Home End", action: "Jump to the first or last point" }
+reducedMotion: "Nothing here animates."
+---
+
+## Usage
+
+```tsx
+"use client"
+
+import { Chart, type ChartSeries } from "@/components/spotcheck/chart"
+
+const days = [
+  { day: "Mon", tokens: 1_240_000, cached: 410_000 },
+  { day: "Tue", tokens: 1_580_000, cached: 520_000 },
+]
+
+const series: ChartSeries<(typeof days)[number]>[] = [
+  { key: "tokens", label: "Tokens", type: "bar" },
+  { key: "cached", label: "Cached", type: "bar" },
+]
+
+<Chart label="Tokens per day" data={days} x="day" series={series} />
+
+<Chart
+  label="Eval pass rate"
+  data={builds}
+  x="build"
+  series={[{ key: "pass", label: "Pass rate", type: "area" }]}
+  format={(value) => `${value}%`}
+/>
+```
+
+Bars sit side by side; lines and areas are drawn over them, so one chart can mix both. Series take colours from `--chart-1` to `--chart-5`, which fall back to the accent, ink, mute, ok and warn tokens; set a series' `color` to override one. Screen readers hear a generated summary of each series (replace it with `summary`) and can read every value from a hidden table. No chart library is used.

@@ -189,6 +189,63 @@ const DEMOS = {
   "chat-screen": dynamic(
     () => import("@/registry/spotcheck/examples/chat-screen-demo").then((module) => module.ChatScreenDemo),
   ),
+  "alert": dynamic(
+    () => import("@/registry/spotcheck/examples/alert-demo").then((module) => module.AlertDemo),
+  ),
+  "alert-dialog": dynamic(
+    () => import("@/registry/spotcheck/examples/alert-dialog-demo").then((module) => module.AlertDialogDemo),
+  ),
+  "spinner": dynamic(
+    () => import("@/registry/spotcheck/examples/spinner-demo").then((module) => module.SpinnerDemo),
+  ),
+  "empty": dynamic(
+    () => import("@/registry/spotcheck/examples/empty-demo").then((module) => module.EmptyDemo),
+  ),
+  "card": dynamic(
+    () => import("@/registry/spotcheck/examples/card-demo").then((module) => module.CardDemo),
+  ),
+  "separator": dynamic(
+    () => import("@/registry/spotcheck/examples/separator-demo").then((module) => module.SeparatorDemo),
+  ),
+  "accordion": dynamic(
+    () => import("@/registry/spotcheck/examples/accordion-demo").then((module) => module.AccordionDemo),
+  ),
+  "collapsible": dynamic(
+    () => import("@/registry/spotcheck/examples/collapsible-demo").then((module) => module.CollapsibleDemo),
+  ),
+  "scroll-area": dynamic(
+    () => import("@/registry/spotcheck/examples/scroll-area-demo").then((module) => module.ScrollAreaDemo),
+  ),
+  "breadcrumb": dynamic(
+    () => import("@/registry/spotcheck/examples/breadcrumb-demo").then((module) => module.BreadcrumbDemo),
+  ),
+  "context-menu": dynamic(
+    () => import("@/registry/spotcheck/examples/context-menu-demo").then((module) => module.ContextMenuDemo),
+  ),
+  "avatar": dynamic(
+    () => import("@/registry/spotcheck/examples/avatar-demo").then((module) => module.AvatarDemo),
+  ),
+  "toggle": dynamic(
+    () => import("@/registry/spotcheck/examples/toggle-demo").then((module) => module.ToggleDemo),
+  ),
+  "toggle-group": dynamic(
+    () => import("@/registry/spotcheck/examples/toggle-group-demo").then((module) => module.ToggleGroupDemo),
+  ),
+  "otp-field": dynamic(
+    () => import("@/registry/spotcheck/examples/otp-field-demo").then((module) => module.OtpFieldDemo),
+  ),
+  "label": dynamic(
+    () => import("@/registry/spotcheck/examples/label-demo").then((module) => module.LabelDemo),
+  ),
+  "input-group": dynamic(
+    () => import("@/registry/spotcheck/examples/input-group-demo").then((module) => module.InputGroupDemo),
+  ),
+  "slider": dynamic(
+    () => import("@/registry/spotcheck/examples/slider-demo").then((module) => module.SliderDemo),
+  ),
+  "chart": dynamic(
+    () => import("@/registry/spotcheck/examples/chart-demo").then((module) => module.ChartDemo),
+  ),
 }
 
 export function Demo({ slug }: { slug: string }) {

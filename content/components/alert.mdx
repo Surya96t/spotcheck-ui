@@ -1,0 +1,24 @@
+---
+title: Alert
+description: "A ruled notice with a toned edge. Warnings and failures interrupt, info and passes wait."
+group: core
+subgroup: feedback
+order: 29
+engine: CSS
+keyboard: []
+reducedMotion: "Nothing moves."
+---
+
+## Usage
+
+```tsx
+import { Alert, AlertDescription, AlertTitle } from "@/components/spotcheck/alert"
+
+<Alert tone="warn">
+  <AlertTitle>Context near the limit</AlertTitle>
+  <AlertDescription>R-2042 used 186k of 200k tokens.</AlertDescription>
+</Alert>
+```
+
+`warn` and `bad` render with `role="alert"`, so screen readers announce them at once. `info` and
+`ok` use `role="status"`. Pass `role` to override it, and `tag` to change the printed label.

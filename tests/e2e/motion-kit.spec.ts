@@ -1,3 +1,5 @@
+import { readdirSync } from "node:fs"
+
 import { expect, test, type Page } from "@playwright/test"
 
 async function open(page: Page, slug: string) {
@@ -306,7 +308,7 @@ test.describe("reduced motion", () => {
 test("components index links to every part", async ({ page }) => {
   await page.goto("/components")
   await page.waitForLoadState("networkidle")
-  await expect(page.getByRole("heading", { level: 1, name: "61 parts. Pick one." })).toBeVisible()
+  await expect(page.getByRole("heading", { level: 1, name: `${readdirSync("content/components").length} parts. Pick one.` })).toBeVisible()
   await page.getByRole("link", { name: "Detent Slider" }).click()
   await expect(page).toHaveURL(/detent-slider/)
 })

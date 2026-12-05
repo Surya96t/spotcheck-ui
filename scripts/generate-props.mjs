@@ -12,8 +12,8 @@ const parser = docgen.withCustomConfig("tsconfig.json", {
 })
 
 const MAX_DEFAULT_LENGTH = 32
-// Blocks you edit directly, which take no props.
-const NO_PROPS = ["settings-screen"]
+// Blocks you edit directly, and parts that take only their element's own attributes.
+const NO_PROPS = ["settings-screen", "card"]
 const pascal = (slug) => slug.replace(/(^|-)(\w)/g, (_, __, letter) => letter.toUpperCase())
 
 const cleanType = (type) => type.replace(/^\((.*)\)$/s, "$1")
