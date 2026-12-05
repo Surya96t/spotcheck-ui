@@ -1,0 +1,32 @@
+---
+title: OTP Field
+description: "One labelled group of code cells. Paste fills every cell, and backspace steps back."
+group: core
+subgroup: forms
+order: 43
+engine: Base UI
+keyboard:
+  - { keys: "0–9", action: "Fill the cell and move to the next" }
+  - { keys: "Backspace", action: "Clear the cell and step back" }
+  - { keys: "← →", action: "Move between cells" }
+  - { keys: "⌘V Ctrl+V", action: "Paste the whole code" }
+reducedMotion: "Nothing here animates."
+---
+
+## Usage
+
+```tsx
+"use client"
+
+import { OtpField } from "@/components/spotcheck/otp-field"
+
+<OtpField
+  label="Verification code"
+  value={code}
+  onValueChange={setCode}
+  onValueComplete={verify}
+  error={wrong ? "That code didn't match. Check the latest email and try again." : undefined}
+/>
+```
+
+Cells take digits only and ask phones for the number pad. The first cell carries `autocomplete="one-time-code"`, so a code from a text message fills all six. `groupSize` sets where the gap falls; pass `0` for one unbroken row. Set `validationType="alphanumeric"` for letter codes.

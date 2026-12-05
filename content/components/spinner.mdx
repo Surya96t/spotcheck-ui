@@ -1,0 +1,22 @@
+---
+title: Spinner
+description: "A stepping square for work of unknown length, with a status screen readers hear."
+group: core
+subgroup: feedback
+order: 31
+engine: CSS
+keyboard: []
+reducedMotion: "The square stands still and the label always shows, even with hideLabel."
+---
+
+## Usage
+
+```tsx
+import { Spinner } from "@/components/spotcheck/spinner"
+
+<Spinner label="Grading 240 cases" />
+<Spinner size="lg" label="Loading traces" hideLabel />
+```
+
+It has `role="status"`, so the label is announced when it appears. Use Progress when you know how
+far along the work is.

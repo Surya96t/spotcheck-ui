@@ -1,0 +1,25 @@
+---
+title: Scroll Area
+description: "A ruled box that scrolls, with a square ink scrollbar that matches every skin."
+group: core
+subgroup: layout
+order: 37
+engine: Base UI
+keyboard:
+  - { keys: "Tab", action: "Focus the area when its content overflows" }
+  - { keys: "↑ ↓ ← →", action: "Scroll the focused area" }
+  - { keys: "Page Up / Page Down", action: "Scroll by a screen" }
+reducedMotion: "Nothing animates; scrolling follows the browser's own setting."
+---
+
+## Usage
+
+```tsx
+import { ScrollArea } from "@/components/spotcheck/scroll-area"
+
+<ScrollArea label="Run log" className="h-64" viewportClassName="p-3">
+  {lines}
+</ScrollArea>
+```
+
+Give it a fixed height (or width, with `orientation="horizontal"`) so the content can overflow. `label` names the region for screen readers.

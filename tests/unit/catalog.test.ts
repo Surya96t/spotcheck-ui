@@ -18,3 +18,16 @@ describe("catalog", () => {
     expect(pages.toSorted()).toEqual(components.toSorted())
   })
 })
+
+describe("core sets", () => {
+  const sets = ["actions", "forms", "overlays", "feedback", "navigation", "layout", "data"]
+
+  it("puts every Core part in exactly one set", () => {
+    for (const file of readdirSync("content/components")) {
+      const source = readFileSync(`content/components/${file}`, "utf8")
+      if (!/^group: core$/m.test(source)) continue
+      const subgroup = source.match(/^subgroup: (\S+)$/m)?.[1]
+      expect(sets, `${file} subgroup`).toContain(subgroup)
+    }
+  })
+})

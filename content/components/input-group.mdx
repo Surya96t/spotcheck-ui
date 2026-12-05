@@ -1,0 +1,37 @@
+---
+title: Input Group
+description: "An input in one ruled box with text, an icon, a key or a button beside it."
+group: core
+subgroup: forms
+order: 45
+engine: Base UI
+keyboard: []
+reducedMotion: "Nothing here animates."
+---
+
+## Usage
+
+```tsx
+import {
+  InputGroup,
+  InputGroupAddon,
+  InputGroupButton,
+  InputGroupInput,
+  InputGroupText,
+} from "@/components/spotcheck/input-group"
+
+<InputGroup>
+  <InputGroupAddon>https://</InputGroupAddon>
+  <InputGroupInput aria-label="Webhook URL" />
+</InputGroup>
+
+<InputGroup>
+  <InputGroupInput aria-label="Monthly budget" type="number" />
+  <InputGroupAddon align="end">
+    <InputGroupText>USD / mo</InputGroupText>
+  </InputGroupAddon>
+  <InputGroupButton variant="accent">Save</InputGroupButton>
+</InputGroup>
+```
+
+Set `align="end"` on addons after the input so the rule falls on the right side. Pressing an addon focuses the input. Give the input an `aria-label`, or wrap the group in a Field and its label is used.

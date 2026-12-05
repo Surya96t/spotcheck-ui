@@ -1,0 +1,23 @@
+---
+title: Empty
+description: "A dashed block for a list or view with nothing in it yet, and the next step."
+group: core
+subgroup: feedback
+order: 32
+engine: CSS
+keyboard: []
+reducedMotion: "Nothing moves."
+---
+
+## Usage
+
+```tsx
+import { Empty } from "@/components/spotcheck/empty"
+import { Button } from "@/components/spotcheck/button"
+
+<Empty icon="∅" title="No runs yet" description="Point an eval set at a model to see scores here.">
+  <Button variant="accent">Start a run</Button>
+</Empty>
+```
+
+The icon is decorative and hidden from screen readers, so the title has to carry the meaning.

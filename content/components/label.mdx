@@ -1,0 +1,23 @@
+---
+title: Label
+description: "The kit's mono field label, for controls that sit outside a Field."
+group: core
+subgroup: forms
+order: 44
+engine: CSS
+keyboard: []
+reducedMotion: "Nothing here animates."
+---
+
+## Usage
+
+```tsx
+import { Label } from "@/components/spotcheck/label"
+
+<Label htmlFor={id} required>Eval name</Label>
+<input id={id} required />
+
+<Label htmlFor={timeoutId} hint="ms">Timeout</Label>
+```
+
+`required` prints a mark only; set `required` on the control as well so it's announced. Inside a Field, use the Field's own `label` instead.

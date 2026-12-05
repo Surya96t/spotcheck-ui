@@ -1,0 +1,34 @@
+---
+title: Card
+description: "A raised, ruled panel with a header, body and footer under a rule."
+group: core
+subgroup: layout
+order: 33
+engine: CSS
+keyboard: []
+reducedMotion: "Nothing moves."
+---
+
+## Usage
+
+```tsx
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "@/components/spotcheck/card"
+
+<Card>
+  <CardHeader>
+    <CardTitle>R-2041</CardTitle>
+    <CardDescription>support-v3 against orion-large.</CardDescription>
+  </CardHeader>
+  <CardContent>Score 0.912</CardContent>
+  <CardFooter>4 Dec, 14:02</CardFooter>
+</Card>
+```
+
+The title is a `div`. Put an `h2` inside it when the card needs a heading in the page outline.

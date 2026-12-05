@@ -14,6 +14,17 @@ export const GROUPS = [
   { id: "core", name: "Core", blurb: "Primitives cut from a ruled grid. Hard rules, no radius, type that sits on the baseline." },
 ] as const
 
+/** Smaller sets inside Core, by what a part does, so a long group stays easy to scan. */
+export const CORE_SUBGROUPS = [
+  { id: "actions", name: "Actions", blurb: "Things you press." },
+  { id: "forms", name: "Forms", blurb: "Inputs and choices." },
+  { id: "overlays", name: "Overlays", blurb: "Panels and menus that open on top." },
+  { id: "feedback", name: "Feedback", blurb: "Status, loading and empty states." },
+  { id: "navigation", name: "Navigation", blurb: "Moving between pages and views." },
+  { id: "layout", name: "Layout", blurb: "Boxes that hold and fold content." },
+  { id: "data", name: "Data", blurb: "Numbers, records and the people behind them." },
+] as const
+
 export const componentSource = loader({ baseUrl: "/components", source: components.toFumadocsSource() })
 export const guideSource = loader({ baseUrl: "/docs", source: guides.toFumadocsSource() })
 export const fieldNoteSource = loader({ baseUrl: "/field-notes", source: fieldNotes.toFumadocsSource() })

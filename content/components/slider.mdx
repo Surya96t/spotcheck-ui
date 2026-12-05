@@ -1,0 +1,38 @@
+---
+title: Slider
+description: "A plain slider for one value or a range, with mono marks and a tabular readout."
+group: core
+subgroup: forms
+order: 46
+engine: Base UI
+keyboard:
+  - { keys: "→ ↑", action: "Move up one step" }
+  - { keys: "← ↓", action: "Move down one step" }
+  - { keys: "Shift + arrow", action: "Move ten steps" }
+  - { keys: "Page Up Page Down", action: "Move ten steps" }
+  - { keys: "Home", action: "Jump to the minimum" }
+  - { keys: "End", action: "Jump to the maximum" }
+reducedMotion: "Nothing here animates."
+---
+
+## Usage
+
+```tsx
+"use client"
+
+import { Slider } from "@/components/spotcheck/slider"
+
+<Slider label="Top-p" min={0} max={1} step={0.05} value={topP} onValueChange={setTopP} />
+
+<Slider
+  label="Latency p95 window"
+  max={2000}
+  step={50}
+  defaultValue={[400, 1200]}
+  marks={[0, 500, 1000, 1500, 2000]}
+  thumbLabels={["from", "to"]}
+  format={(value) => `${value} ms`}
+/>
+```
+
+Pass an array to get a range with two thumbs. `format` is a function, so pass it from a client component. For named stops that spring into place, use Detent Slider.

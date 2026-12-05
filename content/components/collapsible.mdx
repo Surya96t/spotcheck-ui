@@ -1,0 +1,24 @@
+---
+title: Collapsible
+description: "One button that shows or hides a block of detail, such as a raw request."
+group: core
+subgroup: layout
+order: 36
+engine: Base UI
+keyboard:
+  - { keys: "Enter / Space", action: "Show or hide the panel" }
+reducedMotion: "The panel opens and closes at once, and the arrow doesn't turn."
+---
+
+## Usage
+
+```tsx
+import { Collapsible, CollapsiblePanel, CollapsibleTrigger } from "@/components/spotcheck/collapsible"
+
+<Collapsible>
+  <CollapsibleTrigger>Raw request</CollapsibleTrigger>
+  <CollapsiblePanel>
+    <pre>{request}</pre>
+  </CollapsiblePanel>
+</Collapsible>
+```

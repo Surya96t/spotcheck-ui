@@ -1,0 +1,28 @@
+---
+title: Accordion
+description: "Stacked sections that open one at a time, ruled off like a ledger."
+group: core
+subgroup: layout
+order: 35
+engine: Base UI
+keyboard:
+  - { keys: "Enter / Space", action: "Open or close the focused section" }
+  - { keys: "↑ ↓", action: "Move between section headings" }
+  - { keys: "Home / End", action: "Jump to the first or last heading" }
+reducedMotion: "Sections open and close at once, and the plus sign doesn't turn."
+---
+
+## Usage
+
+```tsx
+import { Accordion, AccordionItem, AccordionPanel, AccordionTrigger } from "@/components/spotcheck/accordion"
+
+<Accordion defaultValue={["retry"]}>
+  <AccordionItem value="retry">
+    <AccordionTrigger>Why did run 4812 retry?</AccordionTrigger>
+    <AccordionPanel>The first tool call timed out, so the agent retried once.</AccordionPanel>
+  </AccordionItem>
+</Accordion>
+```
+
+Pass `multiple` to let more than one section stay open.

@@ -9,6 +9,8 @@ export const components = defineDocs({
     schema: pageSchema.extend({
       description: z.string(),
       group: z.enum(["core", "motion", "springs", "timelines", "webgl", "depth", "ai", "screens"]),
+      // Core is large, so its parts are sorted into smaller sets by what they do.
+      subgroup: z.enum(["actions", "forms", "overlays", "feedback", "navigation", "layout", "data"]).optional(),
       order: z.number(),
       engine: z.string(),
       wide: z.boolean().default(false),

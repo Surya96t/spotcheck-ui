@@ -1,0 +1,29 @@
+---
+title: Breadcrumb
+description: "The path to the current page, in mono, with the last crumb inked in."
+group: core
+subgroup: navigation
+order: 38
+engine: CSS
+keyboard:
+  - { keys: "Tab", action: "Move between the links" }
+reducedMotion: "Nothing animates."
+---
+
+## Usage
+
+```tsx
+import Link from "next/link"
+import { Breadcrumb } from "@/components/spotcheck/breadcrumb"
+
+<Breadcrumb
+  linkAs={Link}
+  items={[
+    { label: "acme-research", href: "/w/acme-research" },
+    { label: "Evals", href: "/w/acme-research/evals" },
+    { label: "Run 4812" },
+  ]}
+/>
+```
+
+The last item is the current page. It gets `aria-current="page"` and is never a link. The slashes are hidden from screen readers.
