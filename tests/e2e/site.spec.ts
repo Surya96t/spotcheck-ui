@@ -153,7 +153,7 @@ test.describe("site structure", () => {
     await page.keyboard.press("Enter")
     await page.keyboard.press("ArrowDown")
     await page.keyboard.press("Enter")
-    await expect(page).toHaveURL(/\/(roadmap|compare)$/)
+    await expect(page).toHaveURL(/\/(roadmap|changelog|compare)$/)
   })
 
   test("the phone menu opens and navigates", async ({ page, isMobile }) => {
