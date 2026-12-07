@@ -106,7 +106,12 @@ async function checkInBrowser(app) {
     assertEqual(errors.length, 0, "no console errors")
   } finally {
     await browser.close()
-    process.kill(-server.pid)
+    // The server's process group may already be gone; that's fine, there is nothing left to stop.
+    try {
+      process.kill(-server.pid)
+    } catch (error) {
+      if (error.code !== "ESRCH") throw error
+    }
   }
 }
 

@@ -3,7 +3,7 @@ import type { MetadataRoute } from "next"
 import { getComponents, getFieldNotes, getGuides } from "@/lib/catalog"
 import { siteUrl } from "@/lib/site"
 
-const PAGES = ["/", "/components", "/docs", "/roadmap", "/compare", "/support", "/field-notes"]
+const PAGES = ["/", "/components", "/docs", "/roadmap", "/changelog", "/compare", "/support", "/field-notes"]
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const paths = [

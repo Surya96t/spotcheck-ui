@@ -10,6 +10,7 @@ const ROUTES = [
   "/components",
   "/docs",
   "/roadmap",
+  "/changelog",
   "/compare",
   "/support",
   "/field-notes",
@@ -101,7 +102,7 @@ test("install command copies", async ({ page, context, browserName }) => {
 })
 
 test.describe("site structure", () => {
-  const PAGES = ["/", "/components", "/components/diff-review", "/docs", "/docs/theming", "/roadmap", "/compare", "/support", "/field-notes"]
+  const PAGES = ["/", "/components", "/components/diff-review", "/docs", "/docs/theming", "/roadmap", "/changelog", "/compare", "/support", "/field-notes"]
 
   for (const route of PAGES) {
     test(`${route} has the nav, a way home and the footer`, async ({ page }) => {

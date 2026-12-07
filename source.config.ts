@@ -3,6 +3,9 @@ import { defineConfig, defineDocs } from "fumadocs-mdx/config"
 import { createCssVariablesTheme } from "shiki"
 import { z } from "zod"
 
+/** The kinds of part the release calendar plans by. The private repo's scripts/check.mjs uses the same kinds, plus "update". */
+const KINDS = ["ai", "llm", "data", "general", "text", "motion", "3d", "background", "block", "template"] as const
+
 export const components = defineDocs({
   dir: "content/components",
   docs: {
@@ -16,6 +19,10 @@ export const components = defineDocs({
       wide: z.boolean().default(false),
       keyboard: z.array(z.object({ keys: z.string(), action: z.string() })).default([]),
       reducedMotion: z.string(),
+      // Release data: what kind of part it is, free or Pro, and the day it went public.
+      kind: z.enum(KINDS),
+      tier: z.enum(["free", "pro"]).default("free"),
+      released: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
     }),
   },
 })

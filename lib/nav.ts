@@ -10,5 +10,6 @@ export const PRODUCTS: NavItem[] = [
 
 export const RESOURCES: NavItem[] = [
   { label: "Roadmap", note: "What's shipped, next and later", href: "/roadmap" },
+  { label: "Changelog", note: "Every release, newest first", href: "/changelog" },
   { label: "Compare", note: "Where Spotcheck fits among other libraries", href: "/compare" },
 ]

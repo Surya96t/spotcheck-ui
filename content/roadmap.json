@@ -1,0 +1,16 @@
+{
+  "$comment": "The Next and Later columns of the roadmap. Updated with each two-week batch. The Now column is counted from the components themselves.",
+  "next": [
+    { "name": "Weekly releases", "note": "New parts on Tuesdays, Wednesdays and Fridays, from January 2027" },
+    { "name": "Spotcheck Pro", "note": "Paid blocks, templates and advanced components, from January 2027" },
+    { "name": "A new landing page", "note": "With a showcase of Pro parts" }
+  ],
+  "later": [
+    { "name": "Blocks", "note": "Ready sections built from Spotcheck parts" },
+    { "name": "Templates", "note": "Whole pages and sites, set up with one prompt" },
+    { "name": "General 3D", "note": "Scenes and objects beyond AI, in Spotcheck's style" },
+    { "name": "Region Globe", "note": "A WebGL globe for regional data" },
+    { "name": "Voice Orb", "note": "An orb that follows live mic level" },
+    { "name": "Configurator", "note": "A 3D product configurator" }
+  ]
+}
