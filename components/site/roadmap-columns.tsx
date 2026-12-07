@@ -37,7 +37,7 @@ export function RoadmapColumns({ notes = false }: { notes?: boolean }) {
                   {notes ? (
                     <div>
                       <div className="text-lg font-bold">{item.name}</div>
-                      <div className="text-mute mt-0.5 text-[15px]">{item.note}</div>
+                      {item.note ? <div className="text-mute mt-0.5 text-[15px]">{item.note}</div> : null}
                     </div>
                   ) : (
                     <span>{item.name}</span>

@@ -16,7 +16,7 @@ export default function ChangelogPage() {
   return (
     <>
       <PageTitle trail={[{ label: "Changelog" }]} title="Changelog">
-        Every release, newest first. New parts go out on Tuesdays, Wednesdays and Fridays.
+        Every release, newest first.
       </PageTitle>
       {CHANGELOG.map((entry) => (
         <section

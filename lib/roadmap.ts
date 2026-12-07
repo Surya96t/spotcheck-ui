@@ -3,7 +3,7 @@ import { getComponents } from "@/lib/catalog"
 import { CHANGELOG } from "@/lib/changelog"
 import { formatNoteDate } from "@/lib/field-notes"
 
-export type RoadmapItem = { name: string; note: string }
+export type RoadmapItem = { name: string; note?: string }
 export type RoadmapColumn = { title: string; status: string; items: RoadmapItem[] }
 
 /** Now is counted from what has shipped; Next and Later come from content/roadmap.json. */
