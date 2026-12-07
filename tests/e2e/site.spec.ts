@@ -10,6 +10,7 @@ const ROUTES = [
   "/components",
   "/docs",
   "/roadmap",
+  "/changelog",
   "/compare",
   "/support",
   "/field-notes",
@@ -101,7 +102,7 @@ test("install command copies", async ({ page, context, browserName }) => {
 })
 
 test.describe("site structure", () => {
-  const PAGES = ["/", "/components", "/components/diff-review", "/docs", "/docs/theming", "/roadmap", "/compare", "/support", "/field-notes"]
+  const PAGES = ["/", "/components", "/components/diff-review", "/docs", "/docs/theming", "/roadmap", "/changelog", "/compare", "/support", "/field-notes"]
 
   for (const route of PAGES) {
     test(`${route} has the nav, a way home and the footer`, async ({ page }) => {
@@ -152,7 +153,7 @@ test.describe("site structure", () => {
     await page.keyboard.press("Enter")
     await page.keyboard.press("ArrowDown")
     await page.keyboard.press("Enter")
-    await expect(page).toHaveURL(/\/(roadmap|compare)$/)
+    await expect(page).toHaveURL(/\/(roadmap|changelog|compare)$/)
   })
 
   test("the phone menu opens and navigates", async ({ page, isMobile }) => {

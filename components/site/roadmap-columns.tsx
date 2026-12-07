@@ -1,4 +1,4 @@
-import { ROADMAP } from "@/lib/roadmap"
+import { getRoadmap } from "@/lib/roadmap"
 import { cn } from "@/lib/utils"
 
 const STYLES: Record<string, { band: string; mark: string; glyph: string }> = {
@@ -11,7 +11,7 @@ const STYLES: Record<string, { band: string; mark: string; glyph: string }> = {
 export function RoadmapColumns({ notes = false }: { notes?: boolean }) {
   return (
     <div data-cells className="grid md:grid-cols-3">
-      {ROADMAP.map((column) => {
+      {getRoadmap().map((column) => {
         const style = STYLES[column.title]
         return (
           <section
@@ -37,7 +37,7 @@ export function RoadmapColumns({ notes = false }: { notes?: boolean }) {
                   {notes ? (
                     <div>
                       <div className="text-lg font-bold">{item.name}</div>
-                      <div className="text-mute mt-0.5 text-[15px]">{item.note}</div>
+                      {item.note ? <div className="text-mute mt-0.5 text-[15px]">{item.note}</div> : null}
                     </div>
                   ) : (
                     <span>{item.name}</span>

@@ -1,0 +1,339 @@
+{
+  "$comment": "One entry per release, newest first. The release job in the private repo adds entries; hand edits are fine for notes and updates.",
+  "entries": [
+    {
+      "date": "2026-12-06",
+      "title": "19 core components",
+      "summary": "Everyday parts other kits ship, cut in Spotcheck's style: alert, card, accordion, slider, chart and more. Core is now split into seven sets.",
+      "items": [
+        {
+          "slug": "accordion",
+          "change": "new"
+        },
+        {
+          "slug": "alert",
+          "change": "new"
+        },
+        {
+          "slug": "alert-dialog",
+          "change": "new"
+        },
+        {
+          "slug": "avatar",
+          "change": "new"
+        },
+        {
+          "slug": "breadcrumb",
+          "change": "new"
+        },
+        {
+          "slug": "card",
+          "change": "new"
+        },
+        {
+          "slug": "chart",
+          "change": "new"
+        },
+        {
+          "slug": "collapsible",
+          "change": "new"
+        },
+        {
+          "slug": "context-menu",
+          "change": "new"
+        },
+        {
+          "slug": "empty",
+          "change": "new"
+        },
+        {
+          "slug": "input-group",
+          "change": "new"
+        },
+        {
+          "slug": "label",
+          "change": "new"
+        },
+        {
+          "slug": "otp-field",
+          "change": "new"
+        },
+        {
+          "slug": "scroll-area",
+          "change": "new"
+        },
+        {
+          "slug": "separator",
+          "change": "new"
+        },
+        {
+          "slug": "slider",
+          "change": "new"
+        },
+        {
+          "slug": "spinner",
+          "change": "new"
+        },
+        {
+          "slug": "toggle",
+          "change": "new"
+        },
+        {
+          "slug": "toggle-group",
+          "change": "new"
+        }
+      ]
+    },
+    {
+      "date": "2026-11-08",
+      "title": "Spotcheck UI goes public",
+      "summary": "The first release: AI review, motion, springs, timelines, depth, WebGL, screens and core parts, in three skins, installed with the shadcn CLI.",
+      "items": [
+        {
+          "slug": "agent-trace",
+          "change": "new"
+        },
+        {
+          "slug": "app-frame",
+          "change": "new"
+        },
+        {
+          "slug": "bar-terrain",
+          "change": "new"
+        },
+        {
+          "slug": "button",
+          "change": "new"
+        },
+        {
+          "slug": "chat-screen",
+          "change": "new"
+        },
+        {
+          "slug": "checkbox",
+          "change": "new"
+        },
+        {
+          "slug": "chip",
+          "change": "new"
+        },
+        {
+          "slug": "combobox",
+          "change": "new"
+        },
+        {
+          "slug": "command-palette",
+          "change": "new"
+        },
+        {
+          "slug": "composer",
+          "change": "new"
+        },
+        {
+          "slug": "context-budget",
+          "change": "new"
+        },
+        {
+          "slug": "coverflow",
+          "change": "new"
+        },
+        {
+          "slug": "cube-tabs",
+          "change": "new"
+        },
+        {
+          "slug": "date-picker",
+          "change": "new"
+        },
+        {
+          "slug": "detent-slider",
+          "change": "new"
+        },
+        {
+          "slug": "dialog",
+          "change": "new"
+        },
+        {
+          "slug": "diff-review",
+          "change": "new"
+        },
+        {
+          "slug": "draw-chart",
+          "change": "new"
+        },
+        {
+          "slug": "dropdown-menu",
+          "change": "new"
+        },
+        {
+          "slug": "drum-picker",
+          "change": "new"
+        },
+        {
+          "slug": "embedding-space",
+          "change": "new"
+        },
+        {
+          "slug": "entry-list",
+          "change": "new"
+        },
+        {
+          "slug": "eval-matrix",
+          "change": "new"
+        },
+        {
+          "slug": "field",
+          "change": "new"
+        },
+        {
+          "slug": "fold-report",
+          "change": "new"
+        },
+        {
+          "slug": "hold-button",
+          "change": "new"
+        },
+        {
+          "slug": "kbd",
+          "change": "new"
+        },
+        {
+          "slug": "kv-row",
+          "change": "new"
+        },
+        {
+          "slug": "ledger-table",
+          "change": "new"
+        },
+        {
+          "slug": "linked-bars",
+          "change": "new"
+        },
+        {
+          "slug": "magnetic-button",
+          "change": "new"
+        },
+        {
+          "slug": "marquee",
+          "change": "new"
+        },
+        {
+          "slug": "model-race",
+          "change": "new"
+        },
+        {
+          "slug": "pagination",
+          "change": "new"
+        },
+        {
+          "slug": "popover",
+          "change": "new"
+        },
+        {
+          "slug": "progress",
+          "change": "new"
+        },
+        {
+          "slug": "radio-group",
+          "change": "new"
+        },
+        {
+          "slug": "ripple-heatmap",
+          "change": "new"
+        },
+        {
+          "slug": "roll-number",
+          "change": "new"
+        },
+        {
+          "slug": "run-receipt",
+          "change": "new"
+        },
+        {
+          "slug": "scramble-text",
+          "change": "new"
+        },
+        {
+          "slug": "scrub-input",
+          "change": "new"
+        },
+        {
+          "slug": "segmented",
+          "change": "new"
+        },
+        {
+          "slug": "select",
+          "change": "new"
+        },
+        {
+          "slug": "settings-screen",
+          "change": "new"
+        },
+        {
+          "slug": "sheet",
+          "change": "new"
+        },
+        {
+          "slug": "skeleton",
+          "change": "new"
+        },
+        {
+          "slug": "sparkline",
+          "change": "new"
+        },
+        {
+          "slug": "split-flap",
+          "change": "new"
+        },
+        {
+          "slug": "stamp-approval",
+          "change": "new"
+        },
+        {
+          "slug": "status-pill",
+          "change": "new"
+        },
+        {
+          "slug": "stream-response",
+          "change": "new"
+        },
+        {
+          "slug": "swipe-review",
+          "change": "new"
+        },
+        {
+          "slug": "switch",
+          "change": "new"
+        },
+        {
+          "slug": "tabs",
+          "change": "new"
+        },
+        {
+          "slug": "tag",
+          "change": "new"
+        },
+        {
+          "slug": "thinking",
+          "change": "new"
+        },
+        {
+          "slug": "tilt-card",
+          "change": "new"
+        },
+        {
+          "slug": "toast",
+          "change": "new"
+        },
+        {
+          "slug": "tooltip",
+          "change": "new"
+        },
+        {
+          "slug": "trace-waterfall",
+          "change": "new"
+        }
+      ]
+    }
+  ]
+}
