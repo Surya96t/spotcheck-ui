@@ -7,6 +7,7 @@ import { Demo } from "@/components/site/demos"
 import { InstallCommand } from "@/components/site/install-command"
 import { mdxComponents } from "@/components/site/mdx"
 import { Breadcrumb } from "@/components/site/page-title"
+import { ScrollToCurrent } from "@/components/site/scroll-to-current"
 import { GROUPS, getComponents, getProps, getRegistryItem } from "@/lib/catalog"
 import { Tag } from "@/registry/spotcheck/components/spotcheck/tag"
 
@@ -61,7 +62,9 @@ export default async function ComponentPage({ params }: Params) {
   return (
     <div className="flex items-stretch">
       <nav aria-label={`${group?.name} components`} className="border-ink hidden w-60 flex-none border-r-(length:--rule) lg:block">
-        <div className="sticky top-[58px]">
+        {/* The list scrolls on its own, one screen tall, so a long group never stretches a short page.
+            Its scrollbar stays hidden until the pointer is over the list, then shows as a faint line. */}
+        <ScrollToCurrent className="sticky top-[58px] max-h-[calc(100dvh-58px)] overflow-y-auto overscroll-contain [scrollbar-color:transparent_transparent] [scrollbar-width:thin] hover:[scrollbar-color:color-mix(in_srgb,var(--ink)_22%,transparent)_transparent]">
           <Link href="/components" className={`${SIDE_LINK} border-ink border-b-(length:--rule) font-semibold`}>
             ← All components
           </Link>
@@ -80,7 +83,7 @@ export default async function ComponentPage({ params }: Params) {
               {member.page.data.title}
             </Link>
           ))}
-        </div>
+        </ScrollToCurrent>
       </nav>
 
       <article className="min-w-0 grow">
