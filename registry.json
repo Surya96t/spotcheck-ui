@@ -1766,6 +1766,25 @@
           "type": "registry:component"
         }
       ]
+    },
+    {
+      "name": "test-ping-chip",
+      "type": "registry:component",
+      "title": "Test Ping Chip",
+      "description": "A small status chip with a pulsing dot.",
+      "categories": [
+        "general"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "{{REGISTRY_URL}}/r/spotcheck-base.json"
+      ],
+      "files": [
+        {
+          "path": "registry/spotcheck/components/spotcheck/test-ping-chip.tsx",
+          "type": "registry:component"
+        }
+      ]
     }
   ]
 }

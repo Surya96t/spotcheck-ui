@@ -15,6 +15,7 @@ const COLUMNS = [
       { label: "Roadmap", href: "/roadmap" },
       { label: "Compare", href: "/compare" },
       { label: "Field notes", href: "/field-notes" },
+      { label: "Changelog", href: "/changelog" },
     ],
   },
   {

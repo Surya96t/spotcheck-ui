@@ -1,0 +1,21 @@
+---
+title: Test Ping Chip
+description: "A small status chip with a pulsing dot."
+group: core
+subgroup: feedback
+order: 99
+engine: CSS
+keyboard: []
+reducedMotion: "The live dot stops pulsing; the tone and label stay."
+kind: general
+released: "2026-12-22"
+---
+
+## Usage
+
+```tsx
+import { TestPingChip } from "@/components/spotcheck/test-ping-chip"
+
+<TestPingChip tone="live" label="Eval run 418 · grading" />
+<TestPingChip tone="failed" label="Deploy 7c1e · health check" />
+```
